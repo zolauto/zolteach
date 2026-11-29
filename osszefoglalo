@@ -1,0 +1,27 @@
+2026-11-29
+
+GitHubon a zolteach.hu mint saját domain be van állítva.
+
+A Rackhost DNS-ben mind az öt rekord rendben van: négy A rekord a GitHub címeire, és a www CNAME a zolauto.github.io-ra. A rekordokat együtt ellenőriztük.
+
+Várakozik (nem kell csinálni semmit):
+
+A DNS terjedése akár 24 óráig is eltarthat. Ha szeretnéd, holnap nyisd meg a GitHub Pages oldalt, és kattints a Check again gombra. Ha zöld, pipáld be az Enforce HTTPS négyzetet, és ez megszünteti a „nem biztonságos" jelzést. 
+
+Következő alkalommal: első lépés
+A legnagyobb és leghosszabb feladat az űrlap működővé tétele, mert ettől indul el az organikus jelenlét. Lépésenként, a te visszajelzéseddel haladunk:
+
+Web3Forms kulcs lekérése a Gmail-címedre (te csinálod, én megmondom, hova kattints).
+
+A kulcs beépítése az űrlapba (ezt én készítem el).
+
+Adatkezelési jelölőnégyzet és a hiányzó bezárAdatkezeles() függvény.
+
+Teszt: elküldöd az űrlapot, és megnézzük, megérkezik-e a Gmailbe.
+
+Utána jön a gyors javítások köre (betűtípus-link, Markdown-formátumú linkek, lábléc), majd a Rackhost e-mail csomag és az SEO.
+
+Amit érdemes előkészíteni
+Az átolvasott ÁSZF és adatkezelési szöveg, ha már végeztél vele. Ezt az űrlap jelölőnégyzetéhez használjuk.
+
+A Gmail-cím, amelyre a teszt-üzenetek érkezzenek.
