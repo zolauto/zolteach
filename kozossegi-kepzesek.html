@@ -1,159 +1,52 @@
-<!DOCTYPE html>
-<html lang="hu">
-<head>
-    <meta charset="UTF-8">
-    <meta name="robots" content="noindex, nofollow">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Közösségi Képzések | ZolTeach™ System</title>
-    <link rel="stylesheet" href="/zolteach/css/style.css">
-    
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<header class="bg-slate-900 text-white sticky top-0 z-50 shadow-md">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col md:flex-row md:justify-between md:items-center gap-3">
+    <a href="index.html" class="text-2xl font-bold tracking-tight text-amber-400">Zol<span class="text-white">Teach</span></a>
+    <nav aria-label="Fő navigáció" class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium">
+      <a href="index.html" class="hover:text-amber-400 transition">Főoldal</a>
 
-        body, html {
-            margin: 0;
-            padding: 0;
-            height: 100%;
-            background-color: #0b0d10;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: #e0e0e0;
-        }
-
-        /* Navigációs menü */
-        .top-nav {
-            position: fixed;
-            top: 0; 
-            left: 0; 
-            right: 0;
-            background: rgba(11, 13, 16, 0.95);
-            padding: 10px 20px;
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            z-index: 9999;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .nav-logo {
-            display: flex;
-            align-items: center;
-        }
-
-        .nav-logo img {
-            height: 45px;
-            width: auto;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 25px;
-            align-items: center;
-        }
-
-        .nav-links a {
-            color: #ccff00;
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 16px;
-            transition: color 0.3s ease;
-        }
-
-        .nav-links a:hover { 
-            color: #ffffff; 
-        }
-
-        /* Aktív menüpont kiemelése */
-        .menu-active {
-            color: #ffb703 !important;
-            font-size: 17px !important;
-            font-weight: 700 !important;
-            cursor: default;
-            text-decoration: none;
-        }
-
-        /* Főoldal háttér és tartalom pozicionálása */
-        .main-container {
-            min-height: 100vh;
-            padding-top: 80px; /* Hely a fix menüsor alatt */
-            background: url('https://zolauto.github.io/zolteach/images/diagnosztika-githubhoz.jpg') no-repeat center center fixed;
-            background-size: cover;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            padding-left: 20px;
-            padding-right: 20px;
-            padding-bottom: 40px;
-        }
-
-        /* Áttetsző tartalom kártya az olvashatóságért */
-        .content-overlay {
-            background: rgba(11, 13, 16, 0.88);
-            backdrop-filter: blur(6px);
-            border: 1px solid rgba(204, 255, 0, 0.25);
-            border-radius: 12px;
-            padding: 35px;
-            margin-top: 30px;
-            max-width: 950px;
-            width: 100%;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-        }
-
-        .content-overlay h1 {
-            color: #ccff00;
-            margin-top: 0;
-            font-size: 2rem;
-            border-bottom: 2px solid #ffb703;
-            padding-bottom: 10px;
-        }
-
-        /* Mobil és tablet nézet */
-        @media (max-width: 768px) {
-            .top-nav { 
-                flex-direction: column; 
-                gap: 10px; 
-                padding: 12px 15px;
-            }
-            .nav-links { 
-                gap: 15px; 
-                flex-wrap: wrap; 
-                justify-content: center; 
-            }
-            .main-container {
-                padding-top: 130px; /* Nagyobb hely mobilon a többsoros menü miatt */
-            }
-        }
-    </style>
-</head>
-<body>
-
-    <!-- NAVIGÁCIÓS MENÜ -->
-    <nav class="top-nav" aria-label="Fő navigáció">
-        <div class="nav-logo">
-            <a href="index.html">
-                <img src="images/zolteach-logo.png" alt="ZolTeach™ System Logo">
-            </a>
+      <div class="relative flex items-center">
+        <a href="kozossegi-kepzes.html" class="text-amber-400 font-bold">Közösségi Képzések</a>
+        <button type="button" id="almenu-gomb" aria-expanded="false" aria-controls="almenu" aria-label="Oldalon belüli menü megnyitása / bezárása" class="ml-1 p-1 text-amber-400 hover:text-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-400 rounded">
+          <svg id="almenu-nyil" class="w-4 h-4 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 7l5 6 5-6H5z"></path></svg>
+        </button>
+        <div id="almenu" class="hidden absolute left-0 top-full mt-3 w-64 bg-slate-800 border border-slate-700 rounded-lg shadow-xl py-2 z-50">
+          <a href="#rolunk" class="block px-4 py-2 text-sm hover:bg-slate-700 hover:text-amber-400 transition">Rólam</a>
+          <a href="#programok" class="block px-4 py-2 text-sm hover:bg-slate-700 hover:text-amber-400 transition">Képzések &amp; Programok</a>
+          <a href="#szepkoruak" class="block px-4 py-2 text-sm text-amber-400 font-semibold hover:bg-slate-700 transition">Idősek Digitális Oktatása</a>
+          <a href="#kapcsolat" class="block px-4 py-2 text-sm hover:bg-slate-700 hover:text-amber-400 transition">Kapcsolat</a>
         </div>
-        <div class="nav-links">
-            <a href="index.html">Főoldal</a>
-            <a href="oktatas.html" class="menu-active">Közösségi Képzések</a>
-            <a href="diagnosztika.html">Diagnosztika</a>
-            <a href="elektrotechnika.html">Elektrotechnika</a>
-            <a href="#ajanlatkeres">Ajánlatkérés</a>
-            <a href="adatkezeles.html">Adatkezelés</a>
-        </div>
+      </div>
+
+      <a href="diagnosztika.html" class="hover:text-amber-400 transition">Diagnosztika</a>
+      <a href="elektrotechnika.html" class="hover:text-amber-400 transition">Elektrotechnika</a>
+      <a href="#kapcsolat" class="hover:text-amber-400 transition">Ajánlatkérés</a>
+      <a href="adatkezeles.html" class="hover:text-amber-400 transition">Adatkezelés</a>
     </nav>
+  </div>
+</header>
 
-    <!-- HÁTTÉR ÉS TARTALOMKONTÉNER -->
-    <div class="main-container">
-        <div class="content-overlay">
-            <h1>Közösségi Képzések</h1>
-            <p>A közösségi Képzések modul felülete.</p>
-        </div>
-    </div>
-
-</body>
-</html>
+<script>
+(function () {
+  var gomb = document.getElementById('almenu-gomb');
+  var menu = document.getElementById('almenu');
+  var nyil = document.getElementById('almenu-nyil');
+  function allit(nyitva) {
+    menu.classList.toggle('hidden', !nyitva);
+    nyil.classList.toggle('rotate-180', nyitva);
+    gomb.setAttribute('aria-expanded', nyitva ? 'true' : 'false');
+  }
+  gomb.addEventListener('click', function (e) {
+    e.stopPropagation();
+    allit(menu.classList.contains('hidden'));
+  });
+  document.addEventListener('click', function (e) {
+    if (!menu.contains(e.target)) allit(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') allit(false);
+  });
+  menu.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { allit(false); });
+  });
+})();
+</script>
